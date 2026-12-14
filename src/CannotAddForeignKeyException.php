@@ -5,9 +5,6 @@ use Exception;
 class CannotAddForeignKeyException extends MyPdoException {
 
     public function __construct($message, $details, $sql, $code = MyPdo::ER_CANNOT_ADD_FOREIGN, ?Exception $previous = null) {
-        $this->cafMessage = $message;
-        $this->cafDetails = $details;
-        $this->cafSql = $sql;
         $lines = [
             $message,
             "Details: ".(strlen($details) ? $details : "(insufficient privileges)"),
