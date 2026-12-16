@@ -8,7 +8,10 @@
             "email": "mpenner@nucleuslabs.com"
         }
     ],
-    "require": {},
+    "require": {
+      "ext-pdo": "*",
+      "ext-openssl": "*"
+    },
     "autoload": {
         "psr-4": {
             "PdoPlus\\": ["src/"]

@@ -1,18 +1,17 @@
 <?php namespace PdoPlus;
 
 class BulkInsert {
-    /** @var PdoPlus */
-    protected $pdo;
-    protected $table;
-    protected $fields;
-    protected $data;
-    protected $batch_size;
+    protected PdoPlus $pdo;
+    protected string $table;
+    protected ?array $fields;
+    protected array $data;
+    protected ?int $batch_size;
     protected $stmt;
     protected $stmt_size;
-    protected $row_count;
-    protected $ignore;
+    protected int $row_count;
+    protected bool $ignore;
 
-    function __construct(PdoPlus $pdo, $table, $batch_size = null, $ignore = false) {
+    function __construct(PdoPlus $pdo, string $table, ?int $batch_size = null, bool $ignore = false) {
         $this->pdo = $pdo;
         $this->table = $table;
         $this->fields = null;
@@ -47,9 +46,6 @@ class BulkInsert {
         foreach($this->fields as $field) {
             $this->data[] = isset($data[$field]) ? $data[$field] : null;
         }
-        //$data = \WXU::array_get_keys($data, $this->fields, true);
-        //array_push($this->data, ...array_values($data));
-        //$this->data = array_merge($this->data, array_values($data));
         ++$this->row_count;
         if($this->row_count >= $this->batch_size) $this->flush();
     }

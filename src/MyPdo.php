@@ -16,10 +16,10 @@ class MyPdo extends PdoPlus {
     const INS_REPLACE = 16;
     const DEFAULT_PORT = 3306;
 
-    public static $connectionCount = 0;
-    private $_uuid;
+    public static int $connectionCount = 0;
+    private string $_uuid;
 
-    function __construct($host, $database_name, $username, $password, $options=[], $timezone=null, $port=self::DEFAULT_PORT) {
+    function __construct($host, $database_name, $username, $password, $options=[], ?string $timezone=null, $port=self::DEFAULT_PORT) {
         $options = self::merge([
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
